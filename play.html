@@ -10717,7 +10717,7 @@ window.CLAN2={pull,render,send,get M(){return M},CH};
 
 /* ===== v7.9.5/7.9.6: проверка обновлений (ссылка на itch.io) ===== */
 (function(){
-const VC=265,VN='9.9.9';
+const VC=266,VN='9.9.10';
 const g=id=>document.getElementById(id),J={'Content-Type':'application/json'};
 const online=()=>typeof LB!=='undefined'&&LB.mode=='fb'&&LB.id&&typeof fbReq=='function';
 const val=o=>o==null?undefined:o.integerValue!==undefined?+o.integerValue:o.stringValue;
@@ -15614,7 +15614,7 @@ function rng(n){let s=(n*2654435761)>>>0;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=
 const CACHE={};
 async function build(k,n,HH){HH=HH||420;const key=k+'#'+n+'@'+HH;if(CACHE[key])return CACHE[key];const d=D[k];const [ph,tx]=await Promise.all([img(PIM[d[3]||k]),img(TEX[d[1]])]);if(!ph||!tx)return null;
  const H=HH,s=H/ph.naturalHeight,W=Math.round(ph.naturalWidth*s),P=Math.round(16*H/420)||4,K=H/420,CW=W+P*2,CH_=H+P*2;
- const r=rng(n),ang=r()*Math.PI*2,sc=(d[1]=='graf'?1.05:d[1]=='star'?1:d[1]=='rain'?.6:d[1]=='ice'?1.05:d[1]=='grad'?.45:d[1]=='wave'?.38:d[1]=='ill'?.32:d[1]=='flow'?.6:d[1]=='tox'?.33:d[1]=='camo'?.45:1)*(.75+r()*1.1),ox=r()*tx.naturalWidth,oy=r()*tx.naturalHeight;
+ const r=rng(n),ang=d[1]=='camo'?(r(),0):r()*Math.PI*2,sc=(d[1]=='graf'?1.05:d[1]=='star'?1:d[1]=='rain'?.6:d[1]=='ice'?1.05:d[1]=='grad'?.45:d[1]=='wave'?.38:d[1]=='ill'?.32:d[1]=='flow'?.6:d[1]=='tox'?.33:d[1]=='camo'?.45:1)*(.75+r()*1.1),ox=r()*tx.naturalWidth,oy=r()*tx.naturalHeight;
  /* паттерн-холст размером с картинку */
  const pc=document.createElement('canvas');pc.width=CW;pc.height=CH_;const px=pc.getContext('2d');const pat=px.createPattern(tx,'repeat');
  px.save();px.translate(CW/2,CH_/2);px.rotate(ang);px.scale(sc*K,sc*K);px.translate(-ox,-oy);px.fillStyle=pat;px.fillRect(-3000,-3000,6000,6000);px.restore();
@@ -15631,7 +15631,7 @@ async function build(k,n,HH){HH=HH||420;const key=k+'#'+n+'@'+HH;if(CACHE[key])r
   for(let i=0;i<A.length;i+=4){if(A[i+3]<30)continue;const R_=A[i],G=A[i+1],Bb=A[i+2],mx=Math.max(R_,G,Bb),mn=Math.min(R_,G,Bb);
    const L=(R_*.3+G*.59+Bb*.11)/255;if(ST){/* звёздное небо: тёмный холст + светотень фото, звёзды и галактика светятся */const f=.7+1.1*L,lift=L*L*120;A[i]=Math.min(255,B[i]*f+lift*.75);A[i+1]=Math.min(255,B[i+1]*f+lift*.8);A[i+2]=Math.min(255,B[i+2]*f+lift)}else if(HY){/* гипноз: белые полосы — светлое фото, чёрные — тёмное, лицо видно везде */const t=B[i]/255,v=t>.5?150+105*L:12+95*L;A[i]=A[i+1]=A[i+2]=Math.min(255,v)}else if(SM){/* радуга/градиент: объём — светотень фото сильнее + блик */const f=.12+1.15*L,hl=Math.max(0,L-.7)*170;A[i]=Math.min(255,B[i]*f+hl);A[i+1]=Math.min(255,B[i+1]*f+hl);A[i+2]=Math.min(255,B[i+2]*f+hl)}else{const f=.3+.9*L;A[i]=Math.min(255,B[i]*f);A[i+1]=Math.min(255,B[i+1]*f);A[i+2]=Math.min(255,B[i+2]*f)}}
   x.putImageData(id,0,y0)}
- if(hasEmb(k,n)){const em=await img(EMB[d[3]||k]);if(em){const es=Math.round(W*.34),ex=P+W*.5-es/2,ey=P+H*.66;x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=6;x.drawImage(em,ex,ey,es,es);x.restore()}}
+ if(hasEmb(k,n)){const em=await img(EMB[d[3]||k]);if(em){const es=Math.round(W*.3),rr=rng(n*7+3),al=x.getImageData(0,0,CW,CH_).data;let ex=P+W*.5-es/2,ey=P+H*.6;for(let t=0;t<60;t++){const cx=P+es/2+rr()*(W-es),cy=P+es/2+rr()*(H-es),ok=[[0,0],[-.4,0],[.4,0],[0,-.4],[0,.4]].every(([dx,dy])=>al[((Math.round(cy+dy*es))*CW+Math.round(cx+dx*es))*4+3]>200);if(ok){ex=cx-es/2;ey=cy-es/2;break}}/* v9.9.10: эмблема в случайном месте на бойце */x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=6;x.drawImage(em,ex,ey,es,es);x.restore()}}
  const url=c.toDataURL('image/webp',.88);CACHE[key]=url;return url}
 /* v9.9.3: очередь — картинки строятся по одной с паузами, игра не зависает. ok() — нужна ли ещё картинка */
 const Q=[];let qBusy=false;

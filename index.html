@@ -152,7 +152,7 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:13.5px;text-align:center}
 <div id="lb"><img alt=""></div>
 <script>
 /* ===== НАСТРОЙ ЗДЕСЬ: вставь свои ссылки (пусто — кнопка скрыта) ===== */
-const LINKS={telegram:'',itch:'',apk:''};/* apk — прямая ссылка на скачивание APK (например со страницы itch.io); пусто — кнопка ведёт на itch.io */
+const LINKS={telegram:'',itch:'https://irlandskiy.itch.io/',apk:''};/* apk — прямая ссылка на скачивание APK (например со страницы itch.io); пусто — кнопка ведёт на itch.io */
 const VERSION='9.9.7';
 document.getElementById('ver').textContent=VERSION;document.getElementById('yr').textContent=new Date().getFullYear();
 const set=(id,u)=>{const a=document.getElementById(id);if(u)a.href=u;else a.classList.add('hide')};set('lTg',LINKS.telegram);set('lItch',LINKS.itch);

@@ -10717,7 +10717,7 @@ window.CLAN2={pull,render,send,get M(){return M},CH};
 
 /* ===== v7.9.5/7.9.6: проверка обновлений (ссылка на itch.io) ===== */
 (function(){
-const VC=263,VN='9.9.7';
+const VC=264,VN='9.9.8';
 const g=id=>document.getElementById(id),J={'Content-Type':'application/json'};
 const online=()=>typeof LB!=='undefined'&&LB.mode=='fb'&&LB.id&&typeof fbReq=='function';
 const val=o=>o==null?undefined:o.integerValue!==undefined?+o.integerValue:o.stringValue;
@@ -15598,7 +15598,7 @@ const D={arsen:['Арсен','graf',.62],art:['Артём','graf',.45],kob:['К�
  tik:['Тик Так','grad',.8],ratmir:['Ратмир','grad',.93],nur:['Нурсултан','grad',.5],
  kol:['Коля','star',1],sam:['Самир','star',1],adil:['Адильбек','star',1],
  kenes:['Кенес','ice',1],hamzat:['Хамзат','ice',1],emin:['Эмин','ice',1],
- kuz:['Кузя','rub',1],
+ /* v9.9.8: «Рубик Кузя» убран из кейса (решение продюсера) — копии забираются с компенсацией 🪙700 */
  /* v9.8.8: вторые скины кейса — 4-й элемент = id бойца */
  arsen2:['Арсен','wave',1,'arsen'],art2:['Артём','ill',1,'art'],dima2:['Дима','tox',1,'dima'],hamzat2:['Хамзат','tox',1,'hamzat']};
 /* v9.9.5: нормальные шансы — эпик 9 скинов, легендарные 7, эксклюзивы 4 */
@@ -15641,6 +15641,8 @@ try{for(const k in D){const d=D[k],id=sid(k);if(!SK[id])SK[id]={n:NM[d[1]](d[0])
  CASEART.grad=['#3a1470','#ff6a1a','#ff5ad6','🌈']}catch(e){console.error('gradcase',e)}
 /* паттерны игрока: {id:{l:[номера],e:номер}} */
 let PT=LS('b2pat',{});
+/* v9.9.8: компенсация за убранный «Рубик Кузя» */
+try{const n=OWN.grd_kuz|0;if(n>0||PT.grd_kuz){if(n>0){COINS+=700*n;try{localStorage.setItem('b2kuzc',String(n))}catch(e){}}delete OWN.grd_kuz;delete PT.grd_kuz;if(EQ.kuz=='grd_kuz')EQ.kuz='';SV('b2pat',PT);saveD()}}catch(e){}
 /* v9.9.2: «Поток Кобяков» (grd_kob2) слит в grd_kob — копии и номера переносим */
 try{if(OWN.grd_kob2||PT.grd_kob2){OWN.grd_kob=(OWN.grd_kob|0)+(OWN.grd_kob2|0);const a=PT.grd_kob||(PT.grd_kob={l:[],e:0}),b=PT.grd_kob2;if(b){a.l=a.l.concat(b.l||[]);if(EQ.kob=='grd_kob2'&&b.e)a.e=b.e}delete OWN.grd_kob2;delete PT.grd_kob2;if(EQ.kob=='grd_kob2')EQ.kob='grd_kob';SV('b2pat',PT);saveD()}}catch(e){}
 const save=()=>SV('b2pat',PT);
@@ -16014,7 +16016,7 @@ window.CASEFX={P,ACT,themeOf,cfg,fxAtk,fxQ,fxE,SKC};
 
 /* ===== v9.9.5: плашка «Кейс Градиент обновлён» (один раз) + ленточка на карточке кейса ===== */
 (function(){
-const KEY='b2gcu',VERK='9.9.5',RIB_END=new Date('2026-12-24T00:00:00');
+const KEY='b2gcu',VERK='9.9.8',RIB_END=new Date('2026-12-24T00:00:00');
 const g=id=>document.getElementById(id);
 const seen=()=>{try{return localStorage.getItem(KEY)===VERK}catch(e){return true}};
 const mark=()=>{try{localStorage.setItem(KEY,VERK)}catch(e){}};
@@ -16030,8 +16032,8 @@ function popup(){if(g('gcuOv'))return;const ov=document.createElement('div');ov.
   '☣️ <b>Ядовитый</b> — Дима, Хамзат',
   '🏳️‍🌈 <b>Радужная волна</b> — Арсен',
   '🧊 <b>Иллюзия</b> — Артём',
-  '🧩 <b>Кубик Рубик</b> — Кузя',
   '✨ <b>Звёздное небо</b> — Коля, Самир, Адильбек',
+  '🗑️ <b>Кубик Рубик убран</b> — у кого был «Рубик Кузя», получили 🪙700 за каждую копию',
   '⚖️ <b>Новые шансы</b> — скины разложены по редкостям ровнее:'].map(t=>'<div>'+t+'</div>').join('')+'</div>'+
  '<div class="gcuC">'+chances()+'</div>'+
  '<div class="gcuS">Старые скины никуда не делись — у кого был, тот остался с теми же номерами паттернов.</div>'+

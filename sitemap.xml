@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- замени https://ВАШ-АДРЕС на адрес своего сайта (например https://bitva-v-shkole.netlify.app) -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ВАШ-АДРЕС/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://ВАШ-АДРЕС/play.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://irlandskiy.github.io/bitva2/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://irlandskiy.github.io/bitva2/play.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

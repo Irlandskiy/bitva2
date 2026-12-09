@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-# после загрузки сайта замени адрес ниже на свой и убери решётку:
-# Sitemap: https://ВАШ-АДРЕС/sitemap.xml
+Sitemap: https://irlandskiy.github.io/bitva2/sitemap.xml

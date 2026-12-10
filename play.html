@@ -10721,7 +10721,7 @@ window.CLAN2={pull,render,send,get M(){return M},CH};
 
 /* ===== v7.9.5/7.9.6: проверка обновлений (ссылка на itch.io) ===== */
 (function(){
-const VC=278,VN='10.1.5';
+const VC=279,VN='10.1.6';
 const g=id=>document.getElementById(id),J={'Content-Type':'application/json'};
 const online=()=>typeof LB!=='undefined'&&LB.mode=='fb'&&LB.id&&typeof fbReq=='function';
 const val=o=>o==null?undefined:o.integerValue!==undefined?+o.integerValue:o.stringValue;
@@ -12905,6 +12905,43 @@ const st=document.createElement('style');st.textContent=`
 #bk3O{position:fixed;inset:0;z-index:9996;display:none;overflow:auto;background:rgba(3,6,20,.86);padding:max(12px,env(safe-area-inset-top)) 10px 16px}
 #bk3O.on{display:block}
 #bk3O .ld{color:#fff;font:800 16px system-ui;text-align:center;margin-top:30vh}
+
+/* v10.1.6: просмотр карты на горизонтальном телефоне — всё на одном экране */
+@media (orientation:landscape) and (max-height:600px){
+#bk3O{padding:6px 8px;display:none;align-items:center;justify-content:center}
+#bk3O.on{display:flex}
+#bk3O .bk3{width:min(100%,940px);padding:4px;border-radius:18px;box-shadow:0 6px 0 #050a24}
+#bk3O .bk3 .k3in{border-radius:15px}
+#bk3O .bk3 .x3{right:8px;top:8px;width:32px;height:32px;font-size:16px;border-radius:10px}
+#bk3O .bk3 .k3hd{padding:6px 48px 4px 8px;gap:8px}
+#bk3O .bk3 .k3av{width:44px;height:44px;border-radius:12px;padding:3px}
+#bk3O .bk3 .k3av img{border-radius:9px}
+#bk3O .bk3 .k3nm b{font-size:20px}
+#bk3O .bk3 .k3nm .k3ttl{display:none}
+#bk3O .bk3 .k3chips{margin-top:3px;gap:4px}#bk3O .bk3 .k3chip{font-size:9px;padding:2px 6px}
+#bk3O .bk3 .k3bd{grid-template-columns:minmax(0,.62fr) minmax(0,2fr);gap:8px;padding:4px 8px 8px}
+#bk3O .bk3 .k3hero{height:auto;align-self:stretch;min-height:200px;border-width:2px;border-radius:12px}
+#bk3O .bk3 .k3hero .k3r30{font-size:9px}#bk3O .bk3 .k3hero .k3r30 b{width:36px;height:40px;font-size:16px}
+#bk3O .bk3 .k3hero .k3bot{min-height:32px;padding:0 6px;gap:5px;border-top-width:2px}
+#bk3O .bk3 .k3bi{width:24px;height:24px;font-size:13px;border-radius:6px}
+#bk3O .bk3 .k3bt b{font-size:12px}#bk3O .bk3 .k3bt i{font-size:9px}
+#bk3O .bk3 .k3col{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-content:start}
+#bk3O .bk3 .k3col>.k3row2{display:contents}
+#bk3O .bk3 .k3col>.k3row2:nth-child(4)>.k3pl{grid-column:span 2}
+#bk3O .bk3 .k3col>.k3sts,#bk3O .bk3 .k3col>.k3pl{grid-column:1/-1}
+#bk3O .bk3 .k3pl{border-radius:11px;border-width:2px;padding:5px 7px;box-shadow:inset 0 2px 0 #5a7aff,0 3px 0 #050a24}
+#bk3O .bk3 .k3pl h5{font-size:9px;margin-bottom:2px;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bk3O .bk3 .k3tr{gap:6px}#bk3O .bk3 .k3tr .k3cup{font-size:22px}#bk3O .bk3 .k3tr b{font-size:20px}#bk3O .bk3 .k3tr small{font-size:9px}
+#bk3O .bk3 .k3rk{gap:5px}#bk3O .bk3 .k3rk .k3ic svg,#bk3O .bk3 .k3rk .k3ic img,#bk3O .bk3 .k3rk .k3ic .rb{width:32px!important;height:37px!important}
+#bk3O .bk3 .k3rk .k3tx b{font-size:12px}#bk3O .bk3 .k3rk .k3tx i{font-size:9px}#bk3O .bk3 .k3rk .k3el{font-size:13px}#bk3O .bk3 .k3rk .k3mx{font-size:8px}
+#bk3O .bk3 .k3sts{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#bk3O .bk3 .k3sti{border-radius:10px;padding:4px 3px;border-width:2px}#bk3O .bk3 .k3sti b{font-size:15px}#bk3O .bk3 .k3sti small{font-size:8px;display:block;line-height:1.1}
+#bk3O .bk3 .k3fv{gap:6px}#bk3O .bk3 .k3fv img{width:34px;height:34px;border-width:2px;border-radius:8px}#bk3O .bk3 .k3fv b{font-size:12px}#bk3O .bk3 .k3fv small{font-size:9px}
+#bk3O .bk3 .k3ach{gap:4px}#bk3O .bk3 .k3ac{font-size:9px;padding:2px 7px 2px 3px;border-width:1.5px}#bk3O .bk3 .k3ac i{width:16px;height:16px;font-size:9px}#bk3O .bk3 .k3ac img{height:16px}
+#bk3O .bk3 .k3note{padding:0 8px 4px;font-size:9px}
+#bk3O .bk3 .k3rk .k3tx{flex:1;overflow:hidden}#bk3O .bk3 .k3rk .k3tx>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bk3O .bk3 .k3rk .k3el{display:block}
+}
+@media (orientation:landscape) and (max-height:600px) and (max-width:760px){#bk3O .bk3 .k3rk .k3ic svg,#bk3O .bk3 .k3rk .k3ic img,#bk3O .bk3 .k3rk .k3ic .rb{width:24px!important;height:28px!important}#bk3O .bk3 .k3rk .k3tx b{font-size:11px}#bk3O .bk3 .k3rk .k3el{font-size:12px}#bk3O .bk3 .k3tr .k3cup{font-size:18px}#bk3O .bk3 .k3tr b{font-size:17px}}
 `;document.head.appendChild(st);
 
 /* ---------- сборка карточки ---------- */
@@ -12958,6 +12995,10 @@ T(()=>{const _rl=renderLb;renderLb=function(){const r=_rl.apply(this,arguments);
  if(PLAYED){const me=rows.find(x=>x.id==LB.id);if(me){me.s=ELOS.rk1;me.t=ELOS.rk3}else rows.push({id:LB.id||'me',n:NICK,s:ELOS.rk1,t:ELOS.rk3})}
  rows.sort((a,b)=>(b[key]||0)-(a[key]||0)||String(a.n).localeCompare(String(b.n)));
  const ch=el.querySelectorAll('.lr');ch.forEach((d,i)=>{const x=rows[i];if(!x)return;d.style.cursor='pointer';d.title='Боевая карта';d.onclick=()=>view(x.id=='me'?'':x.id,{n:x.n,e1:x.s|0,e3:x.t|0})})}catch(e){}return r}});
+/* v10.1.6: если карта всё равно не влезает по высоте — аккуратно уменьшаем, чтобы было видно целиком */
+function fit(){const c=ov.querySelector('.bk3');if(!c)return;c.style.zoom='';if(!ov.classList.contains('on'))return;const land=innerWidth>innerHeight&&innerHeight<=600;if(!land)return;
+ const h=c.getBoundingClientRect().height,H=innerHeight-12;if(h>H)c.style.zoom=String(Math.max(.72,H/h))}
+new MutationObserver(()=>requestAnimationFrame(fit)).observe(ov,{childList:true});addEventListener('resize',()=>requestAnimationFrame(fit));
 window.BCARD={build,mine,view,pub,S2};
 })();
 

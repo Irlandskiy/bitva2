@@ -10717,7 +10717,7 @@ window.CLAN2={pull,render,send,get M(){return M},CH};
 
 /* ===== v7.9.5/7.9.6: проверка обновлений (ссылка на itch.io) ===== */
 (function(){
-const VC=269,VN='10.0.2';
+const VC=270,VN='10.0.3';
 const g=id=>document.getElementById(id),J={'Content-Type':'application/json'};
 const online=()=>typeof LB!=='undefined'&&LB.mode=='fb'&&LB.id&&typeof fbReq=='function';
 const val=o=>o==null?undefined:o.integerValue!==undefined?+o.integerValue:o.stringValue;
@@ -15617,7 +15617,7 @@ async function build(k,n,HH){HH=HH||420;const key=k+'#'+n+'@'+HH;if(CACHE[key])r
  const r=rng(n),ang=d[1]=='camo'?(r(),0):r()*Math.PI*2,sc=(d[1]=='graf'?1.05:d[1]=='star'?1:d[1]=='rain'?.6:d[1]=='ice'?1.05:d[1]=='grad'?.45:d[1]=='wave'?.38:d[1]=='ill'?.32:d[1]=='flow'?.6:d[1]=='tox'?.33:d[1]=='camo'?.45:d[1]=='eye'?.6:1)*(.75+r()*1.1),ox=r()*tx.naturalWidth,oy=r()*tx.naturalHeight;
  /* паттерн-холст размером с картинку */
  const pc=document.createElement('canvas');pc.width=CW;pc.height=CH_;const px=pc.getContext('2d');const pat=px.createPattern(tx,'repeat');
- px.save();let A_=ang,S_=sc,X_=ox,Y_=oy;if(d[1]=='eye'){/* v10.0.2: «Наблюдатель» без склеек — боец всегда внутри одного целого рисунка, без поворота */const tw=tx.naturalWidth,th=tx.naturalHeight,r2=rng(n*13+5),mn=Math.max(CW/(tw*K),CH_/(th*K))*1.02;S_=mn*(1+r2()*.75);const hw=CW/2/(S_*K),hh=CH_/2/(S_*K);A_=0;X_=hw+r2()*Math.max(0,tw-2*hw);Y_=hh+r2()*Math.max(0,th-2*hh)}
+ px.save();let A_=ang,S_=sc,X_=ox,Y_=oy;if(d[1]=='eye'){/* v10.0.2: «Наблюдатель» без склеек — боец всегда внутри одного целого рисунка, без поворота */const tw=tx.naturalWidth,th=tx.naturalHeight,r2=rng(n*13+5);A_=(r2()*2-1)*.6;/* v10.0.3: наклон до ±35°, без склеек */const c=Math.abs(Math.cos(A_)),sn=Math.abs(Math.sin(A_)),ex=(CW/2*c+CH_/2*sn)/K,ey=(CW/2*sn+CH_/2*c)/K,mn=Math.max(ex/(tw/2),ey/(th/2))*1.02;S_=mn*(1+r2()*.75);const hw=ex/S_,hh=ey/S_;X_=hw+r2()*Math.max(0,tw-2*hw);Y_=hh+r2()*Math.max(0,th-2*hh)}
  px.translate(CW/2,CH_/2);px.rotate(A_);px.scale(S_*K,S_*K);px.translate(-X_,-Y_);px.fillStyle=pat;px.fillRect(-3000,-3000,6000,6000);px.restore();
  if(d[1]=='rain'){/* у радуги номер ещё и сдвигает оттенок */px.globalCompositeOperation='hue';const hu=Math.floor(r()*360);if(n%7==0){px.fillStyle='hsl('+hu+',90%,55%)';px.globalAlpha=.35;px.fillRect(0,0,CW,CH_)}px.globalAlpha=1;px.globalCompositeOperation='source-over'}
  const c=document.createElement('canvas');c.width=CW;c.height=CH_;const x=c.getContext('2d');

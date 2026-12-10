@@ -10721,7 +10721,7 @@ window.CLAN2={pull,render,send,get M(){return M},CH};
 
 /* ===== v7.9.5/7.9.6: проверка обновлений (ссылка на itch.io) ===== */
 (function(){
-const VC=277,VN='10.1.4';
+const VC=278,VN='10.1.5';
 const g=id=>document.getElementById(id),J={'Content-Type':'application/json'};
 const online=()=>typeof LB!=='undefined'&&LB.mode=='fb'&&LB.id&&typeof fbReq=='function';
 const val=o=>o==null?undefined:o.integerValue!==undefined?+o.integerValue:o.stringValue;
@@ -15886,7 +15886,9 @@ const SKC={
  kol:{a:'thrust',q:'nova',e:'const',sig:['comet']},
  sam:{a:'arc',q:'trail',e:'galaxy',sig:['planet']},
  adil:{a:'spiral',q:'dome',e:'meteor',sig:['comet','star']}};
-function cfg(f){if(!f||!f.skin||f.skin.slice(0,4)!=='grd_'||!window.GRADC)return null;const k=f.skin.slice(4),d=GRADC.D[k];if(!d||d[1]=='grad'||!TH[d[1]]||!SKC[k])return null;return Object.assign({k,th:d[1]},SKC[k])}
+/* v10.1.5: эффекты остаются только у заказанных скинов (Гипноз — в gradfx.js, тут только Граффити Арсен) */
+const KEEP=new Set(['arsen']);
+function cfg(f){if(!f||!f.skin||f.skin.slice(0,4)!=='grd_'||!window.GRADC)return null;const k=f.skin.slice(4),d=GRADC.D[k];if(!KEEP.has(k))return null;if(!d||d[1]=='grad'||!TH[d[1]]||!SKC[k])return null;return Object.assign({k,th:d[1]},SKC[k])}
 const themeOf=f=>{const c=cfg(f);return c?c.th:null};
 const pick=a=>a[Math.floor(R()*a.length)];
 const GL={};function glow(c){if(GL[c])return GL[c];const k=document.createElement('canvas');k.width=k.height=64;const x=k.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=k}

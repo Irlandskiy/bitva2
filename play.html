@@ -10721,7 +10721,7 @@ window.CLAN2={pull,render,send,get M(){return M},CH};
 
 /* ===== v7.9.5/7.9.6: проверка обновлений (ссылка на itch.io) ===== */
 (function(){
-const VC=275,VN='10.1.2';
+const VC=276,VN='10.1.3';
 const g=id=>document.getElementById(id),J={'Content-Type':'application/json'};
 const online=()=>typeof LB!=='undefined'&&LB.mode=='fb'&&LB.id&&typeof fbReq=='function';
 const val=o=>o==null?undefined:o.integerValue!==undefined?+o.integerValue:o.stringValue;
@@ -15911,8 +15911,8 @@ const ATK={
  spiral(C,f,big){const [fx,fz]=fw(f),N=big?22:15;for(let i=0;i<N;i++){const t=i/N,ang=t*TAU*1.6,r=.45*(1-t*.4),d=.3+t*(big?3:2.4);
   part(C,f.p.x+fx*d+fz*Math.cos(ang)*r,f.p.z+(fz*d-fx*Math.cos(ang)*r)*.8,{h:.6+Math.sin(ang)*r,vx:fx*2,vz:fz*1.5,vh:.3,g:.2,L:.35+t*.3,s:.15})}},
  /* Граффити Арсен: три чёрно-белых пшика краски, лесенкой вперёд */
- puffs(C,f,big){const yaw=f.yaw||0,[fx,fz]=fw(f),K=(big?1.12:1)*(f.s>1?1.15:1),A=[-.85,0,.85];for(let i=0;i<3;i++){const an=yaw+A[i],d=(i==1?1.55:1.3)*K,x=f.p.x+Math.sin(an)*d,z=f.p.z+Math.cos(an)*d*.8;
-  add({k:'puff',x,z,r:1.05*K,d:i*.05,L:.95,wb:Array.from({length:10},()=>.85+R()*.3),sp:Array.from({length:2+(R()<.5?1:0)},(_,j)=>[j*2.3+R(),.2+R()*.3,.1+R()*.05]),r0:R()*TAU,inv:i==1,vx:Math.sin(an)*.6,vz:Math.cos(an)*.45});
+ puffs(C,f,big){const yaw=f.yaw||0,[fx,fz]=fw(f),K=(big?1.12:1)*(f.s>1?1.15:1),A=[-1.15,0,1.15];for(let i=0;i<3;i++){const an=yaw+A[i],d=(i==1?1.7:1.6)*K,x=f.p.x+Math.sin(an)*d,z=f.p.z+Math.cos(an)*d*.8;
+  add({k:'puff',x,z,r:.7*K,d:i*.05,L:.95,wb:Array.from({length:10},()=>.85+R()*.3),sp:Array.from({length:2+(R()<.5?1:0)},(_,j)=>[j*2.3+R(),.2+R()*.3,.1+R()*.05]),r0:R()*TAU,inv:i==1,vx:Math.sin(an)*.6,vz:Math.cos(an)*.45});
   for(let j=0;j<(big?5:3);j++){const a=R()*TAU,v=1+R()*2;add({k:'ink',c:pick(['#111111','#ffffff']),x,z,h:.7,vx:Math.cos(a)*v+fx*2,vz:Math.sin(a)*v*.7+fz*1.5,vh:1+R()*1.5,g:.6,L:.45+R()*.25,s:.09+R()*.05,d:i*.05})}}},
  beam(C,f,big){const [fx,fz]=fw(f);add({k:'beam',x:f.p.x,z:f.p.z,fx,fz,len:big?3.6:2.8,L:.35,C,big});
   for(let i=0;i<(big?10:6);i++){const t=R()*2.6;part(C,f.p.x+fx*t,f.p.z+fz*t*.8,{h:.6,vx:fx*3,vz:fz*2,vh:.8,L:.4,s:.14})}}};

@@ -10721,7 +10721,7 @@ window.CLAN2={pull,render,send,get M(){return M},CH};
 
 /* ===== v7.9.5/7.9.6: проверка обновлений (ссылка на itch.io) ===== */
 (function(){
-const VC=276,VN='10.1.3';
+const VC=277,VN='10.1.4';
 const g=id=>document.getElementById(id),J={'Content-Type':'application/json'};
 const online=()=>typeof LB!=='undefined'&&LB.mode=='fb'&&LB.id&&typeof fbReq=='function';
 const val=o=>o==null?undefined:o.integerValue!==undefined?+o.integerValue:o.stringValue;
@@ -15867,7 +15867,7 @@ const TH={
  eye:{c:['#ffffff','#3a14b8','#5a2cff','#1a0a5e'],s:['eye','drop2','eye']}};
 /* у каждого скина свой набор: атака / Q / E / фирменные частицы */
 const SKC={
- arsen:{a:'puffs',q:'cans',e:'graffE',sig:['ink','drip']},
+ arsen:{a:null,q:'cans',e:'graffE',sig:['ink','drip']},
  art:{a:'zigzag',q:'swirl',e:'meteor',sig:['x','ink']},
  abd:{a:'thrust',q:'rainfall',e:'rbarc',sig:['drop']},
  eras:{a:'fan',q:'nova',e:'storm',sig:['arc']},
@@ -16035,7 +16035,7 @@ function special(p,u){const C=p.C;ctx.save();ctx.lineCap='round';ctx.lineJoin='r
  ctx.restore()}
 const SPEC=new Set(['slash','ring','bolt','streak','beam','rays','dome','rbarc','light','paperzone','checker','whirl','wfront','const','galaxy','puff','gfimg']);
 /* ================= обёртки + сеть ================= */
-function fxAtk(f,big){const C=cfg(f);if(C)ATK[C.a](C,f,big)}
+function fxAtk(f,big){const C=cfg(f);if(C&&C.a&&ATK[C.a])ATK[C.a](C,f,big)}
 function fxQ(f){const C=cfg(f);if(C)Q[C.q](C,f)}
 function fxE(f){const C=cfg(f);if(C)E[C.e](C,f)}
 const send=a=>{try{if(NET.on&&NET.host)NET.out.push([87,...a])}catch(e){}};
